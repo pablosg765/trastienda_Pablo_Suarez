@@ -1,0 +1,130 @@
+/* Variables CSS */
+:root {
+    /* Escala de colores primarios */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #2563eb;
+    --color-primary-600: #1d4ed8;
+    --color-primary-700: #1d40af;
+    --color-primary-800: #1e3a8a;
+    --color-primary-900: #172554;
+
+    /* Escala de colores neutros */
+    --color-neutral-50: #f8fafc;
+    --color-neutral-100: #f1f5f9;
+    --color-neutral-200: #e2e8f0;
+    --color-neutral-300: #cbd5e1;
+    --color-neutral-500: #64748b;
+    --color-neutral-800: #1e293b;
+    --color-neutral-900: #0f172a;
+
+    /* Mapeo semántico */
+    --bg-page: var(--color-neutral-50);
+    --bg-card: #ffffff;
+    --text-main: var(--color-neutral-900);
+    --text-muted: var(--color-neutral-500);
+
+    --color-accent-oklch: oklch(0.72 0.16 75);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+header {
+    background-color: lightblue;
+}
+
+a {
+    color: darkblue;
+}
+
+/* Barra de navegación con anidamiento */
+nav {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-subtle);
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    a {
+        color: var(--text-muted);
+        text-decoration: none;
+
+        &[aria-current="page"] {
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        &:hover {
+            color: var(--text-main);
+        }
+    }
+}
+
+/* Tarjeta de libro con anidamiento y tokens */
+article.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 15px;
+
+    .card-title {
+        color: var(--text-main);
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+    }
+
+    .card-author {
+        color: var(--text-muted);
+    }
+
+    .card-price {
+        color: var(--text-main);
+        font-weight: 700;
+    }
+
+    .card-button {
+        background-color: var(--color-primary-500);
+        color: var(--color-neutral-50);
+        border: none;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+}
+
+/* Primera tarjeta después del título */
+h2 + .card {
+    border-top: 2px solid #2563eb;
+}
+
+/* Ocultar badges vacíos */
+.badge:empty {
+    display: none;
+}
+
+/* Resaltar tarjetas que tienen un badge con texto */
+article:has(.badge:not(:empty)) {
+    border-color: #2563eb;
+}
+
+/* Badge con color OKLCH */
+.badge {
+    background-color: var(--color-accent-oklch);
+}
+
+/* Botones con aria-label */
+button[aria-label] {
+    cursor: pointer;
+}
