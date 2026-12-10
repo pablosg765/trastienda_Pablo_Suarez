@@ -1,12 +1,382 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Variables CSS */
+:root {
+    /* Escala de colores primarios */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #2563eb;
+    --color-primary-600: #1d4ed8;
+    --color-primary-700: #1d40af;
+    --color-primary-800: #1e3a8a;
+    --color-primary-900: #172554;
+
+    /* Escala de colores neutros */
+    --color-neutral-50: #f8fafc;
+    --color-neutral-100: #f1f5f9;
+    --color-neutral-200: #e2e8f0;
+    --color-neutral-300: #cbd5e1;
+    --color-neutral-500: #64748b;
+    --color-neutral-800: #1e293b;
+    --color-neutral-900: #0f172a;
+
+    /* Mapeo semántico */
+    --bg-page: var(--color-neutral-50);
+    --bg-card: #ffffff;
+    --text-main: var(--color-neutral-900);
+    --text-muted: var(--color-neutral-500);
+
+    --color-accent-oklch: oklch(0.72 0.16 75);
+
+    /* Variables tipográficas */
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+
+    /* Radios de esquina */
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Sombras de elevación */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* Escala de capas (z-index) y fondo de overlays */
+    --z-sticky: 20;
+    --z-overlay: 40;
+    --z-modal: 50;
+    --bg-backdrop: rgb(15 23 42 / 0.55);
+    --bg-surface: var(--bg-card);
+}
+
 body {
-    font-family: Arial, sans-serif;
-    color: #333;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text-main);
+
+    max-width: 393px;
+    margin-inline: auto;
+    padding-inline: 16px;
 }
 
 header {
-    background-color: lightblue;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    background-color: var(--bg-surface);
+    padding: 1rem;
+    border-block-end: 1px solid var(--border-subtle);
 }
 
 a {
     color: darkblue;
+}
+
+/* Imágenes y elementos multimedia */
+img, picture, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Barra de navegación con anidamiento */
+nav {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-subtle);
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    a {
+        color: var(--text-muted);
+        text-decoration: none;
+
+        &[aria-current="page"] {
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        &:hover {
+            color: var(--text-main);
+        }
+    }
+
+    &[aria-label="Secciones de la app"] {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-width: 393px;
+    margin-inline: auto;
+    z-index: var(--z-sticky);
+    }
+}
+
+/* Tarjeta de libro con anidamiento y tokens */
+article.card {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--bg-card);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin-block-end: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+
+    &:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+        color: var(--text-main);
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+    }
+
+    .card-author {
+        color: var(--text-muted);
+    }
+
+    .card-price {
+        color: var(--text-main);
+        font-weight: 700;
+    }
+
+    .card-button,
+    .btn-primary {
+        display: inline-block;
+        background-color: var(--color-primary-500);
+        color: var(--color-neutral-50);
+        border: none;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+    }
+}
+
+/* Imágenes de las tarjetas */
+.card-cover,
+.card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center top;
+    background-color: var(--color-neutral-100);
+}
+
+/* Primera tarjeta después del título */
+h2 + .card {
+    border-top: 2px solid #2563eb;
+}
+
+/* Ocultar badges vacíos */
+.badge:empty {
+    display: none;
+}
+
+/* Resaltar tarjetas que tienen un badge con texto */
+article:has(.badge:not(:empty)) {
+    border-color: #2563eb;
+}
+
+/* Badge con degradado */
+.badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1;
+    background-image: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+}
+
+/* Iconos */
+.icon {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    vertical-align: middle;
+}
+
+/* Botones con aria-label */
+button[aria-label] {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    color: var(--text-main);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+
+    &:hover {
+        color: var(--brand-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+}
+
+/* Tipografía de titulares */
+h1,h2,h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* H1 */
+h1 {
+    font-size: var(--text-2xl);
+}
+
+/* H2 */
+h2 {
+    font-size: var(--text-xl);
+}
+
+/* H3 y títulos de tarjetas */
+h3,
+.card-title {
+    font-size: var(--text-lg);
+}
+
+/* Textos secundarios */
+.card-author {
+    font-size: var(--text-sm);
+}
+
+/* Enlaces de navegación */
+nav a {
+    font-size: var(--text-sm);
+}
+
+/* Badges y etiquetas */
+.badge {
+    font-size: var(--text-xs);
+}
+
+main p {
+    max-width: 65ch;
+}
+
+main {
+    min-height: 100dvh;
+    padding-block-end: 5rem;
+}
+
+.drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    margin: 0;
+    width: min(75vw, 295px);
+    height: 100dvh;
+    padding: 1.5rem;
+    border: 0;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+
+    &::backdrop {
+        background-color: var(--bg-backdrop);
+    }
+}
+
+.modal {
+    max-width: min(90vw, 350px);
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+
+    &::backdrop {
+        background-color: var(--bg-backdrop);
+    }
+}
+
+.book-cover-wrap {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+}
+
+.book-detail .card-cover {
+    width: 200px;
+}
+
+.book-author {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.book-price {
+    color: var(--text-main);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+section > h2 {
+    &::after {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: 3px;
+        margin-block-start: 0.35rem;
+        background-color: var(--brand);
+        border-radius: 9999px;
+    }
+}
+
+.badge--featured::before {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-end: 0.4rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.book-synopsis > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 0.9;
+    float: left;
+    margin-inline-end: 0.5rem;
+    color: var(--brand);
+}
+
+.book-specs li::marker {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+::selection {
+    background-color: var(--color-primary-100);
+    color: var(--text-main);
 }
