@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El silencio de la ciudad blanca - La Trastienda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="book-detail">
+
+    <header>
+        <a href="index.html" aria-label="Volver al inicio">←</a>
+    </header>
+
+    <main>
+        <section>
+            <div class="book-cover-wrap">
+                <img src="image/silencio-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca" class="card-cover">
+                <span class="badge badge--featured">Más vendido</span>
+            </div>
+
+            <h1>El silencio de la ciudad blanca</h1>
+            <p class="book-author">Eva García Sáenz de Urturi</p>
+            <p class="book-price">20,90 €</p>
+
+            <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">
+                Añadir a la cesta
+            </button>
+        </section>
+
+        <section class="book-synopsis">
+            <h2>Sinopsis</h2>
+            <p>En la ciudad de Vitoria aparecen unos cadáveres siguiendo un inquietante patrón. El inspector Unai López de Ayala, conocido como Kraken, deberá investigar una serie de crímenes que parecen conectados con sucesos del pasado.</p>
+            <p>Una novela de suspense que combina misterio, historia y una investigación llena de giros inesperados.</p>
+        </section>
+
+        <section>
+            <h2>Ficha técnica</h2>
+            <ul class="book-specs">
+                <li>ISBN: 978-84-204-8315-3</li>
+                <li>Páginas: 480</li>
+                <li>Editorial: Planeta</li>
+                <li>Encuadernación: Tapa dura</li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
+
+</body>
+</html>
